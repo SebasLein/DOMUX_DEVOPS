@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPERADMIN
+  ADMIN
+  GATEKEEPER
+  RESIDENT
+}
+
+model Tenant {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  users     User[]
+  visitors  Visitor[]
+  packages  Package[]
+  notices   Notice[]
+  audits    AuditLog[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  tenant       Tenant?  @relation(fields: [tenantId], references: [id])
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  unit         String?
+  createdAt    DateTime @default(now())
+  refreshToken String?
+  audits       AuditLog[]
+}
+
+model Visitor {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  fullName    String
+  documentId  String
+  destination String
+  type        String
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+}
+
+model Package {
+  id          String   @id @default(cuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  unit        String
+  recipient   String
+  status      String   @default("PENDING")
+  photoUrl    String?
+  createdAt   DateTime @default(now())
+}
+
+model Notice {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  title     String
+  body      String
+  postedAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id])
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  metadata  Json?
+  createdAt DateTime @default(now())
+}

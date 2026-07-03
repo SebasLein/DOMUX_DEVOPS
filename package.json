@@ -1,0 +1,23 @@
+{
+  "name": "domux",
+  "version": "4.0.0",
+  "private": true,
+  "description": "DOMUX – Plataforma SaaS multi-tenant para gestión y seguridad residencial",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "db:push": "cd apps/api && npx prisma db push",
+    "db:seed": "cd apps/api && npx ts-node prisma/seed.ts",
+    "db:studio": "cd apps/api && npx prisma studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
