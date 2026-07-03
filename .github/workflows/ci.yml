@@ -6,10 +6,10 @@ on:
       - master
       - main
 
-pull_request:
-  branches:
-    - master
-    - main
+  pull_request:
+    branches:
+      - master
+      - main
 
 jobs:
   verify:
@@ -22,11 +22,14 @@ jobs:
         with:
           node-version: 20
 
-      - run: node -v
+      - name: Verificar Node
+        run: node -v
 
-      - run: npm -v
+      - name: Verificar npm
+        run: npm -v
 
-      - run: npm install
+      - name: Instalar dependencias
+        run: npm install
 
       - name: Verificar Docker Compose
         run: docker compose version
