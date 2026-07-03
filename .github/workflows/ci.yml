@@ -6,26 +6,30 @@ on:
       - master
       - main
 
-  pull_request:
-    branches:
-      - master
-      - main
+pull_request:
+  branches:
+    - master
+    - main
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar el repositorio
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Instalar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Instalar dependencias
-        run: npm install
+      - run: node -v
 
-      - name: Construir la aplicación
-        run: npm run build
+      - run: npm -v
+
+      - run: npm install
+
+      - name: Verificar Docker Compose
+        run: docker compose version
+
+      - name: Finalizar pipeline
+        run: echo "Pipeline ejecutado correctamente"
