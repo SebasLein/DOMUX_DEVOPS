@@ -3,7 +3,7 @@
   "version": "4.0.0",
   "private": true,
   "description": "DOMUX – Plataforma SaaS multi-tenant para gestión y seguridad residencial",
-  "packageManager": "npm@10",
+  "packageManager": "npm@10.9.4",
   "workspaces": [
     "apps/*",
     "packages/*"
